@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Muhammad Afique Bin Zaidee - Online Portfolio</title>
+    <style>
+        /* UTP Color Palette & General Layout */
+        :root {
+            --utp-blue: #00467f;
+            --utp-gold: #b58d3d;
+            --bg-color: #f4f7f6;
+            --card-bg: #ffffff;
+            --text-main: #333333;
+            --text-light: #555555;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            scroll-behavior: smooth;
+        }
+
+        /* Page shell: sidebar + main content */
+        .page-wrapper {
+            display: flex;
+            align-items: flex-start;
+            min-height: 100vh;
+        }
+
+        /* Sidebar (was header + nav) */
+        .sidebar {
+            width: 280px;
+            flex-shrink: 0;
+            background-color: var(--utp-blue);
+            color: #ffffff;
+            border-right: 4px solid var(--utp-gold);
+            position: sticky;
+            top: 0;
+            height: 100vh;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+            padding: 2.5rem 1.5rem;
+            display: flex;
+            flex-direction: column;
+            scrollbar-width: thin;
+        }
+
+        .sidebar-profile {
+            text-align: center;
+            margin-bottom: 2rem;
+            flex-shrink: 0;
+        }
+
+        .sidebar-profile h1 {
+            margin: 1rem 0 0.4rem;
+            font-size: 1.35rem;
+            letter-spacing: 0.5px;
+            line-height: 1.3;
+        }
+        .sidebar-profile p {
+            margin: 0.35rem 0 0;
+            font-size: 0.85rem;
+            color: #dce6ee;
+            line-height: 1.5;
+        }
+        .sidebar-profile a {
+            color: var(--utp-gold);
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s;
+        }
+        .sidebar-profile a:hover {
+            color: #ffffff;
+        }
+
+        /* Passport Photo Styling */
+        .profile-photo {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            border: 4px solid var(--utp-gold);
+            object-fit: cover;
+            background-color: #eaeaea;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+        }
+
+        /* Navigation menu (vertical, inside sidebar) */
+        nav {
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+            margin-top: 0.5rem;
+            flex-shrink: 0;
+        }
+        nav a {
+            color: #eaf1f7;
+            display: block;
+            padding: 0.7rem 0.9rem;
+            text-decoration: none;
+            font-weight: 700;
+            transition: all 0.25s;
+            text-transform: uppercase;
+            font-size: 0.78rem;
+            letter-spacing: 0.5px;
+            border-radius: 6px;
+            border-left: 3px solid transparent;
+        }
+        nav a:hover {
+            background: rgba(255,255,255,0.12);
+            color: var(--utp-gold);
+            border-left: 3px solid var(--utp-gold);
+        }
+
+        /* Main content area */
+        .main-content {
+            flex: 1;
+            min-width: 0;
+        }
+
+        /* Main content container */
+        .container {
+            max-width: 1000px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Interactive Sections (Cards) */
+        .section {
+            background: var(--card-bg);
+            margin-bottom: 2rem;
+            padding: 2.5rem;
+            border-radius: 8px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+            border-top: 4px solid transparent;
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-top 0.3s ease;
+        }
+        .section:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.1);
+            border-top: 4px solid var(--utp-gold);
+        }
+
+        h2 {
+            color: var(--utp-blue);
+            border-bottom: 2px solid var(--utp-gold);
+            padding-bottom: 0.5rem;
+            margin-top: 0;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Timeline Layout for Experience, Leadership, Volunteer & Education */
+        .timeline {
+            border-left: 2px solid var(--utp-blue);
+            padding-left: 1.5rem;
+            margin-left: 1rem;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -2rem;
+            top: 0.3rem;
+            width: 12px;
+            height: 12px;
+            background-color: var(--utp-gold);
+            border-radius: 50%;
+            border: 3px solid #ffffff;
+            transition: all 0.3s ease;
+        }
+        .timeline-item:hover::before {
+            background-color: var(--utp-blue);
+            transform: scale(1.3);
+        }
+        .timeline-date {
+            color: var(--utp-gold);
+            font-weight: bold;
+            font-size: 0.9rem;
+            margin-bottom: 0.2rem;
+        }
+        .timeline-item h3 {
+            margin: 0;
+            color: var(--utp-blue);
+            font-size: 1.2rem;
+        }
+        .subtitle {
+            font-style: italic;
+            color: var(--text-light);
+            margin: 0.2rem 0 0.8rem 0;
+            font-weight: 600;
+        }
+        ul {
+            margin-top: 0.5rem;
+            padding-left: 1.2rem;
+        }
+        ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Horizontal Image Slider (Swipeable) */
+        .certificate-slider {
+            display: flex;
+            overflow-x: auto;
+            gap: 1rem;
+            padding-bottom: 1rem;
+            scroll-snap-type: x mandatory;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            margin-top: 1rem;
+        }
+        .certificate-slider::-webkit-scrollbar {
+            display: none;
+        }
+        .cert-slide {
+            flex: 0 0 260px;
+            width: 260px;
+            scroll-snap-align: center;
+            background: #ffffff;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 0.5rem;
+            text-align: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .cert-slide img {
+            width: 100%;
+            height: 220px;
+            border-radius: 4px;
+            display: block;
+            background-color: #eaeaea;
+            object-fit: cover;
+        }
+        /* Only used in education section now */
+        .cert-label {
+            font-size: 0.9rem;
+            font-weight: bold;
+            color: var(--utp-blue);
+            margin-top: 0.5rem;
+        }
+
+        /* Modern Project Card Layout */
+        .project-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+        .project-card {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            display: flex;
+            flex-direction: column;
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .project-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--utp-gold);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.08);
+        }
+        .project-img-placeholder {
+            background-color: #f0f4f8;
+            height: 140px;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-light);
+            font-size: 0.9rem;
+            font-style: italic;
+            border: 1px dashed #cbd5e1;
+            overflow: hidden;
+        }
+        .cert-img-box {
+            height: 180px;
+            border: 1px solid #cbd5e1;
+        }
+        .cert-img-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: top;
+        }
+        .project-card h3 {
+            margin: 0 0 0.3rem 0;
+            font-size: 1.15rem;
+            color: var(--utp-blue);
+        }
+        .project-card .timeline-date {
+            margin-bottom: 0.8rem;
+        }
+        .project-desc {
+            font-size: 0.95rem;
+            color: var(--text-main);
+            margin-bottom: 1.2rem;
+            flex-grow: 1;
+        }
+        .project-desc ul {
+            padding-left: 1rem;
+            margin: 0;
+        }
+        
+        /* Pill Tags for Tech Stack */
+        .project-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+        }
+        .tag {
+            background-color: #eef2f6;
+            color: var(--utp-blue);
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+
+        /* Interactive Link Button */
+        .project-btn {
+            background-color: var(--utp-blue);
+            color: #ffffff;
+            text-decoration: none;
+            padding: 0.6rem 1.2rem;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.85rem;
+            text-align: center;
+            display: inline-block;
+            transition: background-color 0.3s ease;
+            align-self: flex-start;
+        }
+        .project-btn:hover {
+            background-color: var(--utp-gold);
+            color: #ffffff;
+        }
+
+        /* Skills layout */
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1rem;
+        }
+        .skill-category {
+            background: #f9f9f9;
+            padding: 1rem;
+            border-left: 4px solid var(--utp-gold);
+            border-radius: 4px;
+        }
+        .skill-category strong {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--utp-blue);
+        }
+
+        /* Achievements Card Layout */
+        .achievement-card {
+            background: #ffffff;
+            border: 1px solid #e0e0e0;
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .achievement-card:hover {
+            transform: translateY(-3px);
+            border-color: var(--utp-gold);
+            box-shadow: 0 8px 15px rgba(0,0,0,0.08);
+        }
+        .achievement-card h3 {
+            color: var(--utp-blue);
+            font-size: 1.15rem;
+            margin-top: 0;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+        .achievement-card h3::before {
+            content: '•';
+            color: var(--utp-gold);
+            font-size: 1.5rem;
+            margin-right: 0.5rem;
+        }
+
+        /* Reference layout with Images */
+        .reference-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+        .ref-card {
+            background: #fdfdfd;
+            border: 1px solid #eee;
+            padding: 1.5rem;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .ref-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+        .ref-photo {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--utp-gold);
+            flex-shrink: 0;
+            background-color: #eaeaea; /* Placeholder color */
+        }
+        .ref-info {
+            flex-grow: 1;
+        }
+        .ref-info h4 {
+            margin: 0 0 0.3rem 0;
+            color: var(--utp-blue);
+            font-size: 1.1rem;
+        }
+
+        /* Responsive design */
+        @media (max-width: 900px) {
+            .page-wrapper {
+                flex-direction: column;
+            }
+            .sidebar {
+                width: 100%;
+                height: auto;
+                position: relative;
+                top: auto;
+                border-right: none;
+                border-bottom: 4px solid var(--utp-gold);
+                padding: 2rem 1.5rem;
+            }
+            nav {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                margin-top: 1.5rem;
+            }
+            nav a {
+                border-left: none;
+                border-bottom: 3px solid transparent;
+            }
+            nav a:hover {
+                border-left: none;
+                border-bottom: 3px solid var(--utp-gold);
+            }
+            .container {
+                padding: 0 1rem;
+            }
+        }
+
+        @media (max-width: 600px) {
+            nav a {
+                padding: 0.7rem 0.6rem;
+                font-size: 0.72rem;
+            }
+            .cert-slide {
+                flex: 0 0 90%;
+            }
+            .sidebar .profile-photo {
+                width: 110px;
+                height: 110px;
+            }
+            .ref-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="page-wrapper">
+
+        <aside class="sidebar" id="home">
+            <div class="sidebar-profile">
+                <img src="profile.png" alt="Muhammad Afique Bin Zaidee" class="profile-photo">
+                <h1>MUHAMMAD AFIQUE BIN ZAIDEE</h1>
+                <p>Seri Kembangan, Selangor</p>
+                <p>011-10590200<br>afiqueziadee@gmail.com<br><a href="http://www.linkedin.com/in/afique-zaidee-241870212" target="_blank">LinkedIn Profile</a><br><a href="https://datascienceportfol.io/afiqueziadee" target="_blank">Portfolio Site</a></p>
+            </div>
+
+            <nav>
+                <a href="#about">Summary</a>
+                <a href="#experience">Experience</a>
+                <a href="#project">Project</a>
+                <a href="#education">Education</a>
+                <a href="#skills">Skills</a>
+                <a href="#certification">Certification</a>
+                <a href="#leadership">Leadership</a>
+            </nav>
+        </aside>
+
+        <main class="main-content">
+        <div class="container">
+
+        <div id="about" class="section">
+            <h2>Summary</h2>
+            <p>Statistics graduate with hands-on experience in data analysis, business intelligence, and dashboard development. Skilled in Power BI, SQL, R, and Python for turning large, complex datasets into actionable insights. Built and published the Tanistats AgroPrice Dashboard, a live Power BI tool used by over 100 policymakers and researchers to monitor national agricultural price trends. Seeking a Data Analyst or Business Analyst role to apply strong analytical, statistical, and reporting skills. Available to start with 2 weeks' notice.</p>
+        </div>
+
+        <div id="experience" class="section">
+            <h2>Work Experience</h2>
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <div class="timeline-date">Aug 2025 - Present</div>
+                    <h3>Data Analyst (Mystep)</h3>
+                    <p class="subtitle">Department of Statistics Malaysia</p>
+                    <ul>
+                        <li>Managed end-to-end data integrity and ETL processes using Excel to ingest, aggregate, and validate extensive national agricultural datasets for official government reporting.</li>
+                        <li>Spearheaded the development of a portfolio of Power BI solutions, including the Tanistats AgroPrice Dashboard, establishing centralized, real-time data models adopted by 100+ policymakers and stakeholders.</li>
+                        <li>Designed advanced dynamic charts, matrices, and DAX measures to conduct deep-dive analyses on price fluctuations, translating complex regional and commodity trends into actionable market insights.</li>
+                        <li>Collaborated cross-functionally with senior leadership and analysts to deliver comprehensive, data-driven reports that supported critical divisional objectives and strategic decision-making.</li>
+                    </ul>
+                    <div class="certificate-slider">
+                        <div class="cert-slide"><img src="mystep1.jpg" alt="Data Analyst (Mystep) - certificate presentation"></div>
+                        <div class="cert-slide"><img src="mystep2.jpg" alt="Data Analyst (Mystep) - team photo"></div>
+                        <div class="cert-slide"><img src="mystep3.jpg" alt="Data Analyst (Mystep) - team photo"></div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">Mar 2025 - Jul 2025</div>
+                    <h3>Marketing Data Analyst Intern</h3>
+                    <p class="subtitle">Nasken International Sdn Bhd</p>
+                    <ul>
+                        <li>Analyzed and monitored marketing performance data, identifying trends that increased campaign efficiency and sales performance.</li>
+                        <li>Evaluated digital and offline advertising campaigns, providing insights that guided budget optimization across 50 branches.</li>
+                        <li>Assessed customer complaints and feedback, helping to reduce recurring service issues and improve customer satisfaction.</li>
+                        <li>Collaborated on marketing strategy development, supporting data-driven decision-making for promotional planning.</li>
+                        <li>Tracked and visualized sales data, enabling management to make timely strategic adjustments.</li>
+                    </ul>
+                    <div class="certificate-slider">
+                        <div class="cert-slide"><img src="nasken1.jpg" alt="Marketing Data Analyst Intern - team photo"></div>
+                        <div class="cert-slide"><img src="nasken2.jpg" alt="Marketing Data Analyst Intern - team photo"></div>
+                        <div class="cert-slide"><img src="nasken3.jpg" alt="Marketing Data Analyst Intern - team photo"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="project" class="section">
+            <h2>Project</h2>
+            <div class="project-grid">
+                <div class="project-card">
+                    <div class="project-img-placeholder"><img src="myagroprice-logo.png" alt="MyAgroPrice - Harga Produk Pertanian logo" style="width:100%;height:100%;object-fit:contain;"></div>
+                    <h3>myAgroPrice Dashboard</h3>
+                    <div class="timeline-date">Department of Statistics Malaysia (TaniStats) &middot; 2025</div>
+                    <div class="project-tags">
+                        <span class="tag">Power BI</span>
+                        <span class="tag">DAX</span>
+                        <span class="tag">Data Visualization</span>
+                    </div>
+                    <div class="project-desc">
+                        <ul>
+                            <li>Developed and published an interactive dashboard for agricultural price monitoring, enabling users to explore price trends by region and commodity.</li>
+                        </ul>
+                    </div>
+                    <a href="https://tanistats.dosm.gov.my/agroprice" target="_blank" class="project-btn">View Live Dashboard</a>
+                </div>
+            </div>
+        </div>
+
+        <div id="education" class="section">
+            <h2>Educational Background</h2>
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <div class="timeline-date">Mar 2023 - Jul 2025</div>
+                    <h3>Bachelor In Statistics (Hons.)</h3>
+                    <p class="subtitle">Universiti Teknologi Mara, Shah Alam, Selangor</p>
+                    <ul>
+                        <li>CGPA: 3.40</li>
+                        <li>Dean list award for 3 semesters</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">Jun 2020 - Jan 2023</div>
+                    <h3>Diploma In Statistics</h3>
+                    <p class="subtitle">Universiti Teknologi Mara, Machang, Kelantan</p>
+                    <ul>
+                        <li>CGPA: 3.74</li>
+                        <li>Dean list award for all semesters</li>
+                        <li>Vice-Chancellor's Award</li>
+                    </ul>
+                </div>
+
+            </div>
+        </div>
+
+        <div id="skills" class="section">
+            <h2>Skills</h2>
+            <div class="skills-grid">
+                <div class="skill-category">
+                    <strong>Data Analysis Tools</strong>
+                    R, R Studio, SAS, SPSS, RapidMiner, Python, SQL, Excel
+                </div>
+                <div class="skill-category">
+                    <strong>Visualization Tools</strong>
+                    Power BI
+                </div>
+                <div class="skill-category">
+                    <strong>Database</strong>
+                    SQL, Oracle, MySQL
+                </div>
+                <div class="skill-category">
+                    <strong>Design Software</strong>
+                    Adobe Photoshop (Beginner)
+                </div>
+            </div>
+        </div>
+
+        <div id="certification" class="section">
+            <h2>Certification</h2>
+            <div class="project-grid">
+                <div class="project-card">
+                    <div class="project-img-placeholder cert-img-box"><img src="cert-database-design.jpg" alt="Oracle Academy - Database Design certificate"></div>
+                    <h3>Database Design</h3>
+                    <div class="timeline-date">Oracle Academy &middot; 21 May 2023</div>
+                    <div class="project-desc">
+                        <ul>
+                            <li>Award of Course Completion for satisfactory completion of all coursework.</li>
+                        </ul>
+                    </div>
+                </div>
+                <div class="project-card">
+                    <div class="project-img-placeholder cert-img-box"><img src="cert-sql.jpg" alt="Oracle Academy - Database Programming with SQL certificate"></div>
+                    <h3>Database Programming with SQL</h3>
+                    <div class="timeline-date">Oracle Academy &middot; 17 July 2023</div>
+                    <div class="project-desc">
+                        <ul>
+                            <li>Award of Course Completion for satisfactory completion of all coursework.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="leadership" class="section">
+            <h2>Leadership and Involvement</h2>
+            <div class="timeline">
+
+                <div class="timeline-item">
+                    <div class="timeline-date">Sept 2025</div>
+                    <h3>Committee Member, HIES Book Launch Ceremony</h3>
+                    <p class="subtitle">Department of Statistics Malaysia (DOSM)</p>
+                    <ul>
+                        <li>Contributed to the successful execution of the Household Income, Expenditure and Basic Amenities Survey (HIES) book launch.</li>
+                        <li>Collaborated with event team members to manage registration, ushering, and guest coordination.</li>
+                        <li>Gained hands-on experience in event planning and teamwork within a professional government setting.</li>
+                    </ul>
+                    <div class="certificate-slider">
+                        <div class="cert-slide"><img src="hies1.jpg" alt="HIES Book Launch Ceremony - event photo"></div>
+                        <div class="cert-slide"><img src="hies2.jpg" alt="HIES Book Launch Ceremony - group photo"></div>
+                        <div class="cert-slide"><img src="hies3.jpg" alt="HIES Book Launch Ceremony - event photo"></div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">Feb 2025 - Jul 2025</div>
+                    <h3>K-Youth Development Programme</h3>
+                    <p class="subtitle">Khazanah Nasional Berhad, in partnership with Aisling Consulting</p>
+                    <ul>
+                        <li>Engaged in expert-led sessions focusing on soft skills development, including public speaking, communication, emotional intelligence, and adaptability.</li>
+                        <li>Received career coaching support encompassing CV writing, portfolio development, interview preparation, and job application strategies.</li>
+                    </ul>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">Jun 2023</div>
+                    <h3>Crew Event / "Selangkah Masuk ke UiTM"</h3>
+                    <p class="subtitle">University Technology Mara</p>
+                    <ul>
+                        <li>Helped organize and run activities during the "Selangkah Masuk ke UiTM" orientation program.</li>
+                        <li>Assisted new students and parents by providing information and guidance.</li>
+                        <li>Handled registration and distributed orientation materials to participants.</li>
+                    </ul>
+                    <div class="certificate-slider">
+                        <div class="cert-slide"><img src="selangkah1.jpg" alt="Selangkah Masuk ke UiTM - team photo"></div>
+                        <div class="cert-slide"><img src="selangkah2.jpg" alt="Selangkah Masuk ke UiTM - team photo"></div>
+                        <div class="cert-slide"><img src="selangkah3.jpg" alt="Selangkah Masuk ke UiTM - team photo"></div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">Mar 2022 - Jan 2023</div>
+                    <h3>Assistant Program Director / Team Building Program</h3>
+                    <p class="subtitle">University Technology Mara</p>
+                    <ul>
+                        <li>Assisted the Program Director in planning and running a team-building program for students.</li>
+                        <li>Coordinated with different committees to ensure activities ran smoothly and on time.</li>
+                        <li>Created schedules, assigned tasks, and tracked progress to meet program goals.</li>
+                    </ul>
+                    <div class="certificate-slider">
+                        <div class="cert-slide"><img src="teambuilding1.jpg" alt="Team Building Program - group photo"></div>
+                        <div class="cert-slide"><img src="teambuilding2.jpg" alt="Team Building Program - group photo"></div>
+                        <div class="cert-slide"><img src="teambuilding3.jpg" alt="Team Building Program - meeting photo"></div>
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="timeline-date">Mar 2022 - Jan 2023</div>
+                    <h3>Exco Entrepreneurship, Statistics Club</h3>
+                    <p class="subtitle">University Technology Mara</p>
+                    <ul>
+                        <li>Served as the Entrepreneurship EXCO of the Statistics Club, leading initiatives to develop members' business skills through events, projects, and income-generating activities.</li>
+                    </ul>
+                    <div class="certificate-slider">
+                        <div class="cert-slide"><img src="excoclub1.jpg" alt="Statistics Club - group photo"></div>
+                        <div class="cert-slide"><img src="excoclub2.jpg" alt="Statistics Club - group photo"></div>
+                        <div class="cert-slide"><img src="excoclub3.jpg" alt="Statistics Club - event photo"></div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+
+        </div>
+        </main>
+
+    </div>
+
+</body>
+</html>
